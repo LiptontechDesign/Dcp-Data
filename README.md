@@ -23,3 +23,7 @@ The /directory endpoint relies on the same Worker as /register. Each search requ
 ## Public thank-you list
 
 Apply supabase/public_names.sql after the other schema files. Sharing is optional and off by default. Only the chosen single name appears on the public list. To remove a name, set public_consent to false and public_name to null in the same update. The thank-you dialog appears only after a successful response.
+
+Apply supabase/community_summary.sql after public_names.sql for the public totals and opt-in list. Mobile entries accept 01, 07 and international Kenyan mobile formats.
+
+Run node scripts/test-registration.mjs to check input validation. Review prefixes against the Communications Authority of Kenya numbering plan when allocations change. The mobile rules use the December 2026 plan. The 6–9 digit ID range is an app input check, not an official identity verification service. Existing submissions are retained.
