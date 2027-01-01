@@ -13,3 +13,9 @@ The existing database is already configured. Do not rerun the schema there. No r
 ## Vercel
 
 Deploy the repository root with the Other framework preset. The build generates public/index.html from the same Worker page. The /register route uses api/register.js to forward submissions to the existing public DCP intake service. Keep that service online. No Supabase keys are needed on Vercel. For a separate installation, configure the service URL in api/register.js to point to your own Worker before collecting data.
+
+## Staff register
+
+Run supabase/directory.sql once after the baseline schema. In the private Supabase Table Editor, insert a row in staff_devices with a device label and leave all other defaults. Share the generated invite_link privately with one trusted staff member. It expires unused after seven days and activates one browser for 30 days. Set revoked to true to block future requests. Use a fresh row for each device. Never commit or publish invitation links.
+
+The /directory endpoint relies on the same Worker as /register. Each search requires a valid device cookie. Searches are submitted in the POST body and results are paginated. Existing records keep their original full name.
