@@ -1,4 +1,4 @@
-# Dcp-Data
+# Mukami MCA Seat Data for Nomination
 
 Mobile registration form and server handler for a Cloudflare Worker. The public form accepts Kenyan mobile numbers and records either an ID number or a request for ID assistance. Follow up in Supabase by filtering registrations for id_status = No ID yet and follow_up_complete = false.
 
