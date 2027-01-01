@@ -19,3 +19,7 @@ Deploy the repository root with the Other framework preset. The build generates 
 Run supabase/directory.sql once after the baseline schema. In the private Supabase Table Editor, insert a row in staff_devices with a device label and leave all other defaults. Share the generated invite_link privately with one trusted staff member. It expires unused after seven days and activates one browser for 30 days. Set revoked to true to block future requests. Use a fresh row for each device. Never commit or publish invitation links.
 
 The /directory endpoint relies on the same Worker as /register. Each search requires a valid device cookie. Searches are submitted in the POST body and results are paginated. Existing records keep their original full name.
+
+## Public thank-you list
+
+Apply supabase/public_names.sql after the other schema files. Sharing is optional and off by default. Only the chosen single name appears on the public list. To remove a name, set public_consent to false and public_name to null in the same update. The thank-you dialog appears only after a successful response.
